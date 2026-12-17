@@ -1,0 +1,134 @@
+{
+  "op": "CumsumFwdOp",
+  "workload": "few-long-seq",
+  "dtype_case": {
+    "T": "float32"
+  },
+  "row_index": 4,
+  "seed": 1234,
+  "tileops": "/debugger_yuan/TileOPs-Metax",
+  "entry": {
+    "ref_api": "flag_gems.ops.cumsum",
+    "family": "reduction",
+    "status": "implemented",
+    "signature": {
+      "forall": {
+        "S": "Shape",
+        "T": "DType[float16 | bfloat16 | float32]"
+      },
+      "params": {
+        "dim": {
+          "type": "int"
+        },
+        "dtype": {
+          "type": "float16 | bfloat16 | float32 | None",
+          "default": null,
+          "kw_only": true
+        }
+      },
+      "inputs": {
+        "input": {
+          "dtype": "T",
+          "shape": "[*S]"
+        }
+      },
+      "outputs": {
+        "output": {
+          "dtype": "coalesce_dtype(dtype, T)",
+          "shape": "[*S]"
+        }
+      },
+      "shape_rules": [
+        "len(S) > 0 and valid_axes(dim, len(S))"
+      ]
+    },
+    "workloads": [
+      {
+        "S": [
+          2048,
+          4096
+        ],
+        "dim": -1,
+        "dtype_cases": [
+          {
+            "T": "float16"
+          },
+          {
+            "T": "bfloat16"
+          }
+        ],
+        "label": "hidden-state"
+      },
+      {
+        "S": [
+          2048,
+          4096
+        ],
+        "dim": -1,
+        "dtype": "float32",
+        "dtype_cases": [
+          {
+            "T": "bfloat16"
+          }
+        ],
+        "label": "hidden-state-f32"
+      },
+      {
+        "S": [
+          64,
+          32768
+        ],
+        "dim": -1,
+        "dtype_cases": [
+          {
+            "T": "bfloat16"
+          }
+        ],
+        "label": "long-seq"
+      },
+      {
+        "S": [
+          4096,
+          5120
+        ],
+        "dim": -1,
+        "dtype_cases": [
+          {
+            "T": "float32"
+          }
+        ],
+        "label": "llama-13b-hidden"
+      },
+      {
+        "S": [
+          8,
+          65536
+        ],
+        "dim": -1,
+        "dtype_cases": [
+          {
+            "T": "float32"
+          }
+        ],
+        "label": "few-long-seq"
+      }
+    ],
+    "roofline": {
+      "flops": "prod(S)"
+    }
+  },
+  "row": {
+    "S": [
+      8,
+      65536
+    ],
+    "dim": -1,
+    "dtype_cases": [
+      {
+        "T": "float32"
+      }
+    ],
+    "label": "few-long-seq"
+  },
+  "row_override": null
+}

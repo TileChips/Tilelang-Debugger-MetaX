@@ -1,0 +1,105 @@
+{
+  "op": "GELUAndMulFwdOp",
+  "workload": "llama-8b-ffn-decode",
+  "dtype_case": {
+    "T": "bfloat16"
+  },
+  "row_index": 1,
+  "seed": 1234,
+  "tileops": "/debugger_yuan/TileOPs-Metax",
+  "entry": {
+    "family": "elementwise",
+    "status": "implemented",
+    "ref_api": "vllm.model_executor.layers.activation.GeluAndMul",
+    "signature": {
+      "forall": {
+        "M": "Dim",
+        "N": "Dim",
+        "T": "DType[float16 | bfloat16 | float32]"
+      },
+      "params": {
+        "approximate": {
+          "type": "'none' | 'tanh'",
+          "default": "none",
+          "kw_only": true
+        }
+      },
+      "inputs": {
+        "input": {
+          "dtype": "T",
+          "shape": "[M, 2 * N]"
+        }
+      },
+      "outputs": {
+        "output": {
+          "dtype": "T",
+          "shape": "[M, N]"
+        }
+      }
+    },
+    "workloads": [
+      {
+        "M": 2048,
+        "N": 14336,
+        "dtype_cases": [
+          {
+            "T": "float16"
+          },
+          {
+            "T": "bfloat16"
+          }
+        ],
+        "label": "llama-8b-ffn-prefill"
+      },
+      {
+        "M": 1,
+        "N": 14336,
+        "dtype_cases": [
+          {
+            "T": "bfloat16"
+          }
+        ],
+        "label": "llama-8b-ffn-decode"
+      },
+      {
+        "M": 2048,
+        "N": 14336,
+        "approximate": "tanh",
+        "dtype_cases": [
+          {
+            "T": "float16"
+          },
+          {
+            "T": "bfloat16"
+          }
+        ],
+        "label": "llama-8b-prefill-tanh"
+      },
+      {
+        "M": 1,
+        "N": 14336,
+        "approximate": "tanh",
+        "dtype_cases": [
+          {
+            "T": "bfloat16"
+          }
+        ],
+        "label": "llama-8b-decode-tanh"
+      }
+    ],
+    "roofline": {
+      "flops": "(10 if approximate == 'tanh' else 6) * M * N"
+    }
+  },
+  "row": {
+    "M": 1,
+    "N": 14336,
+    "dtype_cases": [
+      {
+        "T": "bfloat16"
+      }
+    ],
+    "label": "llama-8b-ffn-decode"
+  },
+  "row_override": null
+}

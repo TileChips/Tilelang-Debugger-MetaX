@@ -1,0 +1,100 @@
+{
+  "schema": 3,
+  "source": "/debugger_yuan/TileOPs-Metax/src/tileops/_kernels/norm/group_norm.py",
+  "points": [
+    {
+      "id": "in_x",
+      "line": 540,
+      "when": "before",
+      "buffer": "x[0,0]",
+      "thread": 0,
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": []
+    },
+    {
+      "id": "cast_in",
+      "line": 585,
+      "when": "before",
+      "buffer": "shared_buf[i, j]",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [
+        {
+          "line": 579,
+          "coordinates": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cast_out",
+      "line": 585,
+      "when": "after",
+      "buffer": "x_f32[i, j]",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [
+        {
+          "line": 579,
+          "coordinates": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acc_x",
+      "line": 580,
+      "when": "before",
+      "mode": "access",
+      "buffer": "x",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [
+        {
+          "line": 579,
+          "coordinates": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "out_y",
+      "line": 606,
+      "when": "after",
+      "buffer": "y[pid_m * block_m + i, j]",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [
+        {
+          "line": 605,
+          "coordinates": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TileLang debugging report</title><style>/*STYLE*/</style></head>
+<body>
+<header><div><span class="eyebrow">TILELANG DEBUGGER · OFFLINE REPORT</span><h1>Source observations and diagnostics</h1><p id="run-label"></p></div><button id="overview-button">Run overview</button></header>
+<section id="overview" aria-label="Run overview"></section>
+<section id="results" aria-label="Output tensor diagnostics"></section>
+<div class="toolbar"><label>Launch <select id="launch-filter"></select></label><label>Observation point <input id="point-search" placeholder="Name, line or object"></label><span id="point-count"></span></div>
+<main><nav id="point-list" aria-label="Source observations"></nav><section id="workspace">
+<div id="point-heading"></div><div class="panes"><section class="source-panel"><h3>Source location</h3><p id="source-path" class="muted"></p><div class="source-legend" aria-label="Source highlight legend"><span>Selectable observation</span><span class="selected">Selected</span></div><div id="source" tabindex="0"></div></section>
+<section class="detail-panel"><div class="tabs" role="tablist"><button data-tab="values">Values</button><button data-tab="accesses">Accesses</button><button data-tab="layouts">Layouts</button><button data-tab="compiler">IR / CUDA</button><button data-tab="context">Context</button></div>
+<div id="filters"></div><div id="detail"></div></section></div></section></main>
+<footer>Coverage follows the capture configuration. Source order is not an execution timeline; logical requests are not physical addresses or proof of completed access. Full evidence is in evidence/.</footer>
+<script type="application/json" id="report-data">/*DATA*/</script><script>/*SCRIPT*/</script>
+</body></html>

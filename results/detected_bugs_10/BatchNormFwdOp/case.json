@@ -1,0 +1,245 @@
+{
+  "op": "BatchNormFwdOp",
+  "workload": "resnet-fc",
+  "dtype_case": {
+    "T": "float16"
+  },
+  "row_index": 0,
+  "seed": 1234,
+  "tileops": "/debugger_yuan/TileOPs-Metax",
+  "entry": {
+    "ref_api": "torch.nn.functional.batch_norm",
+    "family": "norm",
+    "status": "implemented",
+    "signature": {
+      "forall": {
+        "B": "Dim",
+        "C": "Dim",
+        "L": "Shape",
+        "T": "DType[float32 | float16 | bfloat16]"
+      },
+      "params": {
+        "training": {
+          "type": "bool",
+          "default": false
+        },
+        "momentum": {
+          "type": "float",
+          "default": 0.1
+        },
+        "eps": {
+          "type": "float",
+          "default": 1e-05
+        }
+      },
+      "inputs": {
+        "input": {
+          "dtype": "T",
+          "shape": "[B, C, *L]"
+        },
+        "running_mean": {
+          "dtype": "float32",
+          "shape": "[C]",
+          "optional": true,
+          "mutated": "training and present(running_mean)"
+        },
+        "running_var": {
+          "dtype": "float32",
+          "shape": "[C]",
+          "optional": "present(running_mean)",
+          "mutated": "training and present(running_mean)"
+        },
+        "weight": {
+          "dtype": "float32",
+          "shape": "[C]",
+          "optional": true
+        },
+        "bias": {
+          "dtype": "float32",
+          "shape": "[C]",
+          "optional": true
+        }
+      },
+      "outputs": {
+        "output": {
+          "dtype": "T",
+          "shape": "[B, C, *L]"
+        },
+        "save_mean": {
+          "dtype": "float32",
+          "shape": "[C]",
+          "nullable": "training"
+        },
+        "save_invstd": {
+          "dtype": "float32",
+          "shape": "[C]",
+          "nullable": "training"
+        }
+      },
+      "shape_rules": [
+        "training or present(running_mean)",
+        "not training or B * prod(L) != 1"
+      ]
+    },
+    "workloads": [
+      {
+        "B": 32,
+        "C": 64,
+        "L": [],
+        "training": true,
+        "some": [
+          "running_mean",
+          "weight",
+          "bias"
+        ],
+        "dtype_cases": [
+          {
+            "T": "float16"
+          }
+        ],
+        "label": "resnet-fc"
+      },
+      {
+        "B": 8,
+        "C": 64,
+        "L": [
+          32,
+          32
+        ],
+        "training": true,
+        "some": [
+          "running_mean",
+          "weight",
+          "bias"
+        ],
+        "dtype_cases": [
+          {
+            "T": "float16"
+          },
+          {
+            "T": "bfloat16"
+          }
+        ],
+        "label": "resnet-stage1"
+      },
+      {
+        "B": 4,
+        "C": 128,
+        "L": [
+          32,
+          32
+        ],
+        "training": true,
+        "some": [
+          "running_mean",
+          "weight",
+          "bias"
+        ],
+        "dtype_cases": [
+          {
+            "T": "float16"
+          }
+        ],
+        "label": "resnet-stage2"
+      },
+      {
+        "B": 4,
+        "C": 256,
+        "L": [
+          28,
+          28
+        ],
+        "training": true,
+        "some": [
+          "running_mean",
+          "weight",
+          "bias"
+        ],
+        "dtype_cases": [
+          {
+            "T": "float16"
+          },
+          {
+            "T": "float32"
+          }
+        ],
+        "label": "resnet-stage3"
+      },
+      {
+        "B": 4,
+        "C": 128,
+        "L": [
+          1024,
+          1024
+        ],
+        "training": true,
+        "some": [
+          "running_mean",
+          "weight",
+          "bias"
+        ],
+        "dtype_cases": [
+          {
+            "T": "float16"
+          }
+        ],
+        "label": "large-spatial"
+      },
+      {
+        "B": 4,
+        "C": 256,
+        "L": [
+          28,
+          28
+        ],
+        "some": [
+          "running_mean",
+          "weight",
+          "bias"
+        ],
+        "dtype_cases": [
+          {
+            "T": "float16"
+          }
+        ],
+        "label": "resnet-stage3-eval"
+      },
+      {
+        "B": 8,
+        "C": 64,
+        "L": [
+          56,
+          56
+        ],
+        "training": true,
+        "dtype_cases": [
+          {
+            "T": "bfloat16"
+          }
+        ],
+        "label": "resnet-stem"
+      }
+    ],
+    "roofline": {
+      "flops": "((5 if training else 2) + (1 if present(weight) else 0) + (1 if present(bias) else 0)) * B * C * prod(L)"
+    }
+  },
+  "row": {
+    "B": 32,
+    "C": 64,
+    "L": [],
+    "training": true,
+    "some": [
+      "running_mean",
+      "weight",
+      "bias"
+    ],
+    "dtype_cases": [
+      {
+        "T": "float16"
+      }
+    ],
+    "label": "resnet-fc"
+  },
+  "row_override": null
+}

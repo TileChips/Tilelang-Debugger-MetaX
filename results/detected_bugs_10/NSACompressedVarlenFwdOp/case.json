@@ -1,0 +1,174 @@
+{
+  "op": "NSACompressedVarlenFwdOp",
+  "workload": "prefill-ragged",
+  "dtype_case": {
+    "T": "bfloat16"
+  },
+  "row_index": 2,
+  "seed": 1234,
+  "tileops": "/debugger_yuan/TileOPs-Metax",
+  "entry": {
+    "family": "attention",
+    "status": "implemented",
+    "ref_api": "fla.ops.nsa.compression.parallel_nsa_compression_fwd",
+    "signature": {
+      "forall": {
+        "N": "Dim",
+        "T_q": "Dim",
+        "C": "Dim",
+        "H": "Dim",
+        "H_kv": "Dim",
+        "DK": "Dim",
+        "DV": "Dim",
+        "T": "DType[float16 | bfloat16]",
+        "seq_lens": "Seq[Int]"
+      },
+      "params": {
+        "block_size": {
+          "type": "int",
+          "kw_only": true
+        },
+        "sm_scale": {
+          "type": "float | None",
+          "default": null,
+          "kw_only": true
+        },
+        "validate_inputs": {
+          "type": "bool",
+          "default": false,
+          "kw_only": true
+        }
+      },
+      "inputs": {
+        "q": {
+          "dtype": "T",
+          "shape": "[T_q, H, DK]"
+        },
+        "k_cmp": {
+          "dtype": "T",
+          "shape": "[C, H_kv, DK]"
+        },
+        "v_cmp": {
+          "dtype": "T",
+          "shape": "[C, H_kv, DV]"
+        },
+        "cu_seqlens": {
+          "dtype": "int32",
+          "shape": "[N + 1]",
+          "values": "prefix_sum(seq_lens)",
+          "requires": [
+            "prefix_offsets(T_q)"
+          ]
+        },
+        "chunk_offsets": {
+          "dtype": "int32",
+          "shape": "[N + 1]",
+          "values": "chunk_offsets(seq_lens, block_size)",
+          "requires": [
+            "prefix_offsets(C)",
+            "chunk_offsets_of(cu_seqlens, block_size)"
+          ]
+        },
+        "token_indices": {
+          "dtype": "int32",
+          "shape": "[T_q, 2]",
+          "values": "token_indices(seq_lens)",
+          "requires": [
+            "token_rows_of(cu_seqlens)"
+          ]
+        }
+      },
+      "outputs": {
+        "o": {
+          "dtype": "T",
+          "shape": "[T_q, H, DV]"
+        },
+        "lse": {
+          "dtype": "float32",
+          "shape": "[H, T_q]"
+        }
+      },
+      "shape_rules": [
+        "H_kv > 0 and H % H_kv == 0 and H // H_kv % 16 == 0",
+        "block_size > 0",
+        "not present(sm_scale) or 0 < sm_scale.value < inf"
+      ]
+    },
+    "workloads": [
+      {
+        "C": 256,
+        "H": 32,
+        "H_kv": 2,
+        "DK": 128,
+        "DV": 128,
+        "sm_scale": 0.08838834764831845,
+        "block_size": 32,
+        "seq_lens": "repeat(1024, 8)",
+        "dtype_cases": [
+          {
+            "T": "float16"
+          }
+        ],
+        "label": "prefill-8x1k"
+      },
+      {
+        "C": 128,
+        "H": 32,
+        "H_kv": 2,
+        "DK": 128,
+        "DV": 128,
+        "sm_scale": 0.08838834764831845,
+        "block_size": 32,
+        "seq_lens": "repeat(1024, 4)",
+        "dtype_cases": [
+          {
+            "T": "float16"
+          }
+        ],
+        "label": "prefill-4x1k"
+      },
+      {
+        "C": 33,
+        "H": 32,
+        "H_kv": 2,
+        "DK": 128,
+        "DV": 128,
+        "sm_scale": 0.08838834764831845,
+        "block_size": 32,
+        "seq_lens": [
+          257,
+          767
+        ],
+        "dtype_cases": [
+          {
+            "T": "bfloat16"
+          }
+        ],
+        "label": "prefill-ragged"
+      }
+    ],
+    "roofline": {
+      "func": "tileops._perf.formulas.nsa_compressed_fwd_varlen_roofline"
+    }
+  },
+  "row": {
+    "C": 33,
+    "H": 32,
+    "H_kv": 2,
+    "DK": 128,
+    "DV": 128,
+    "sm_scale": 0.08838834764831845,
+    "block_size": 32,
+    "seq_lens": [
+      257,
+      767
+    ],
+    "dtype_cases": [
+      {
+        "T": "bfloat16"
+      }
+    ],
+    "label": "prefill-ragged"
+  },
+  "row_override": null
+}

@@ -1,0 +1,96 @@
+{
+  "op": "SoftplusFwdOp",
+  "workload": "mlp-hidden",
+  "dtype_case": {
+    "T": "float16"
+  },
+  "row_index": 0,
+  "seed": 1234,
+  "tileops": "/debugger_yuan/TileOPs-Metax",
+  "entry": {
+    "ref_api": "torch.nn.functional.softplus",
+    "family": "elementwise",
+    "status": "implemented",
+    "signature": {
+      "forall": {
+        "S": "Shape",
+        "T": "DType[float16 | bfloat16 | float32]"
+      },
+      "params": {
+        "beta": {
+          "type": "float",
+          "default": 1.0,
+          "kw_only": true
+        },
+        "threshold": {
+          "type": "float",
+          "default": 20.0,
+          "kw_only": true
+        }
+      },
+      "inputs": {
+        "input": {
+          "dtype": "T",
+          "shape": "[*S]"
+        }
+      },
+      "outputs": {
+        "output": {
+          "dtype": "T",
+          "shape": "[*S]"
+        }
+      }
+    },
+    "workloads": [
+      {
+        "S": [
+          2048,
+          4096
+        ],
+        "dtype_cases": [
+          {
+            "T": "float16"
+          },
+          {
+            "T": "bfloat16"
+          }
+        ],
+        "label": "mlp-hidden"
+      },
+      {
+        "S": [
+          2048,
+          8192
+        ],
+        "dtype_cases": [
+          {
+            "T": "float16"
+          },
+          {
+            "T": "bfloat16"
+          }
+        ],
+        "label": "mlp-hidden-wide"
+      }
+    ],
+    "roofline": {
+      "flops": "5 * prod(S)"
+    }
+  },
+  "row": {
+    "S": [
+      2048,
+      4096
+    ],
+    "dtype_cases": [
+      {
+        "T": "float16"
+      },
+      {
+        "T": "bfloat16"
+      }
+    ],
+    "label": "mlp-hidden"
+  },
+  "row_override": null
+}

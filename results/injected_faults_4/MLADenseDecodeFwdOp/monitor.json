@@ -1,0 +1,151 @@
+{
+  "schema": 3,
+  "source": "/debugger_yuan/TileOPs-Metax/src/tileops/_kernels/attention/mla/decode.py",
+  "points": [
+    {
+      "id": "in_Q",
+      "line": 728,
+      "when": "before",
+      "buffer": "Q[0,0,0]",
+      "thread": 0,
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": []
+    },
+    {
+      "id": "acc_Q",
+      "line": 746,
+      "when": "before",
+      "mode": "access",
+      "buffer": "Q",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [],
+      "thread": 0
+    },
+    {
+      "id": "sens_log2",
+      "line": 810,
+      "when": "before",
+      "buffer": "sumexp[h_i]",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [
+        {
+          "line": 809,
+          "coordinates": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "copy_cast_in",
+      "line": 790,
+      "when": "before",
+      "buffer": "acc_s",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [
+        {
+          "line": 752,
+          "iteration": 1
+        }
+      ],
+      "region": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "collective": {
+        "ready": true,
+        "uniform": true
+      }
+    },
+    {
+      "id": "copy_cast_out",
+      "line": 790,
+      "when": "after",
+      "buffer": "S_shared",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [
+        {
+          "line": 752,
+          "iteration": 1
+        }
+      ],
+      "region": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "collective": {
+        "ready": true,
+        "uniform": true
+      }
+    },
+    {
+      "id": "out_Output",
+      "line": 797,
+      "when": "after",
+      "buffer": "Output",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [],
+      "region": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "collective": {
+        "ready": true,
+        "uniform": true
+      }
+    }
+  ]
+}

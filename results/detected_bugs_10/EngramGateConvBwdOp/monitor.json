@@ -1,0 +1,103 @@
+{
+  "schema": 3,
+  "source": "/debugger_yuan/TileOPs-Metax/src/tileops/_kernels/sequence_modeling/engram/gate_conv_bwd.py",
+  "points": [
+    {
+      "id": "in_dY",
+      "line": 211,
+      "when": "before",
+      "buffer": "dY[0,0,0]",
+      "thread": 0,
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": []
+    },
+    {
+      "id": "sens_out_sqrt",
+      "line": 250,
+      "when": "after",
+      "buffer": "ddot_val",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [],
+      "thread": 0
+    },
+    {
+      "id": "cast_in",
+      "line": 296,
+      "when": "before",
+      "buffer": "dh_local[j]",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [
+        {
+          "line": 295,
+          "coordinates": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cast_out",
+      "line": 296,
+      "when": "after",
+      "buffer": "dH[bid, tid, j]",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [
+        {
+          "line": 295,
+          "coordinates": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acc_alpha",
+      "line": 237,
+      "when": "before",
+      "mode": "access",
+      "buffer": "alpha",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [],
+      "thread": 0
+    },
+    {
+      "id": "out_dk",
+      "line": 297,
+      "when": "after",
+      "buffer": "dk[bid, tid, j]",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [
+        {
+          "line": 295,
+          "coordinates": [
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

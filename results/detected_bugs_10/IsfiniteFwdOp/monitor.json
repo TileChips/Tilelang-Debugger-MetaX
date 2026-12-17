@@ -1,0 +1,56 @@
+{
+  "schema": 3,
+  "source": "/debugger_yuan/TileOPs-Metax/src/tileops/_kernels/elementwise/_builders.py",
+  "points": [
+    {
+      "id": "in_x",
+      "line": 113,
+      "when": "before",
+      "buffer": "x[0]",
+      "thread": 0,
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": []
+    },
+    {
+      "id": "acc_x",
+      "line": 128,
+      "when": "before",
+      "mode": "access",
+      "buffer": "x",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [],
+      "thread": 0
+    },
+    {
+      "id": "out_y",
+      "line": 145,
+      "when": "after",
+      "buffer": "y",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [],
+      "region": [
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "collective": {
+        "ready": true,
+        "uniform": true
+      }
+    }
+  ]
+}

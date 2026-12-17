@@ -1,0 +1,180 @@
+{
+  "schema": "tilelang-diagnosis-v1",
+  "verdict": "failed",
+  "primary_bug": {
+    "id": "6.4",
+    "kind": "nan_inf_propagation",
+    "name": "NaN/Inf 产生与传播",
+    "line": 113,
+    "point": "0:in_x",
+    "evidence": "首次非有限值观测位置：0:in_x；后续影响位置：无（NaN=1, +Inf=0, -Inf=0）",
+    "origin": "0:in_x",
+    "propagated": []
+  },
+  "detected_bugs": [
+    {
+      "id": "6.4",
+      "kind": "nan_inf_propagation",
+      "name": "NaN/Inf 产生与传播",
+      "line": 113,
+      "point": "0:in_x",
+      "evidence": "首次非有限值观测位置：0:in_x；后续影响位置：无（NaN=1, +Inf=0, -Inf=0）",
+      "origin": "0:in_x",
+      "propagated": []
+    }
+  ],
+  "cross_run_divergence": false,
+  "hierarchy": {
+    "semantic_layer": {
+      "source": "/debugger_yuan/TileOPs-Metax/src/tileops/_kernels/elementwise/_builders.py",
+      "points": 3,
+      "linked_points": 3,
+      "ir_stages": [
+        "frontend",
+        "inferred",
+        "expanded",
+        "device",
+        "cuda"
+      ],
+      "observed_sensitive_checks": 0,
+      "observed_conversion_checks": 0
+    },
+    "hardware_layer": {
+      "backend": "maca",
+      "device": "MetaX C500",
+      "blocks": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "threads_observed": 1,
+      "memory_scopes": [
+        "inactive",
+        "scalar"
+      ],
+      "access_count": 0,
+      "layouts_count": 0
+    }
+  },
+  "precision_metrics": {
+    "overall": {
+      "samples": 1,
+      "finite": 0,
+      "nan": 1,
+      "posinf": 0,
+      "neginf": 0,
+      "minimum": null,
+      "maximum": null,
+      "compared": 0,
+      "mismatches": 0,
+      "max_abs_error": null,
+      "max_relative_error": null,
+      "mean": null,
+      "mse": null
+    },
+    "output_anomalies": 0,
+    "special_values": {
+      "nan": 1,
+      "posinf": 0,
+      "neginf": 0
+    },
+    "ranked_points": []
+  },
+  "access_metrics": {
+    "access_count": 0,
+    "out_of_bounds": 0,
+    "partial_bounds": 0,
+    "masked": 0,
+    "writeback_ctas": 0,
+    "layouts_count": 0,
+    "layout_anomalies": 0,
+    "index_mismatches": 0
+  },
+  "compliance_6_1_to_6_11": [
+    {
+      "id": "6.1",
+      "name": "调试数据采集",
+      "status": "available",
+      "detail": "配置观测点 3 个，采集样本 1 个"
+    },
+    {
+      "id": "6.2",
+      "name": "调试报告生成",
+      "status": "available",
+      "detail": "关联源码语句的观测点 3 个，输出结构化 JSON/HTML"
+    },
+    {
+      "id": "6.3",
+      "name": "数值偏差异常",
+      "status": "available",
+      "detail": "已比对观测点 0 个，完整输出异常 0 个"
+    },
+    {
+      "id": "6.4",
+      "name": "NaN/Inf 产生与传播",
+      "status": "detected",
+      "detail": "观测点与输出共统计 NaN=1、+Inf=0、-Inf=0"
+    },
+    {
+      "id": "6.5",
+      "name": "数据类型转换精度异常",
+      "status": "not_collected",
+      "detail": "已配对数据类型转换检查 0 项"
+    },
+    {
+      "id": "6.6",
+      "name": "数值敏感操作异常",
+      "status": "not_collected",
+      "detail": "已观测数值敏感操作检查 0 项"
+    },
+    {
+      "id": "6.7",
+      "name": "异常访问模式",
+      "status": "not_collected",
+      "detail": "越界 0 次，部分越界 0 次，异常布局 0 个"
+    },
+    {
+      "id": "6.8",
+      "name": "分层执行调试数据收集",
+      "status": "available",
+      "detail": "语义层（3 点 / 5 IR 阶段）+ 硬件层（1 CTA / 1 线程）"
+    },
+    {
+      "id": "6.9",
+      "name": "精度相关调试指标",
+      "status": "available",
+      "detail": "最大绝对误差=None，均值=None，MSE=None"
+    },
+    {
+      "id": "6.10",
+      "name": "数据访问相关调试指标",
+      "status": "not_collected",
+      "detail": "访问记录 0 条，布局 0 个，写回 CTA 0 个"
+    },
+    {
+      "id": "6.11",
+      "name": "动态数据与 IR 导出",
+      "status": "available",
+      "detail": "已导出编译记录 2 份，阶段：frontend, inferred, expanded, device, cuda"
+    }
+  ],
+  "run_id": "99a85cb9447b433a991705eca3dad041",
+  "backend": "maca",
+  "operator_repo": {
+    "name": "TileOPs-Metax",
+    "branch": "dev",
+    "commit": "9162218",
+    "full_commit": "916221870e092fff9c2219ef7d15f2e52299e141"
+  },
+  "source_path": "/debugger_yuan/TileOPs-Metax/src/tileops/_kernels/elementwise/_builders.py",
+  "artifacts": {
+    "capture": "/debugger_yuan/c500/artifacts/tileops-metax-family-176-6pt/IsnanFwdOp/debug/capture",
+    "analysis": null,
+    "locations": [],
+    "report_json": "/debugger_yuan/c500/artifacts/tileops-metax-family-176-6pt/IsnanFwdOp/debug/report.json",
+    "report_html": "/debugger_yuan/c500/artifacts/tileops-metax-family-176-6pt/IsnanFwdOp/debug/report/report.html",
+    "bug_report_md": "/debugger_yuan/c500/artifacts/tileops-metax-family-176-6pt/IsnanFwdOp/debug/bug-report.md"
+  }
+}

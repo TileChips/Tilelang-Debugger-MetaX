@@ -1,0 +1,52 @@
+{
+  "schema": 3,
+  "source": "/debugger_yuan/TileOPs-Metax/src/tileops/_kernels/reduction/cumulative.py",
+  "points": [
+    {
+      "id": "in_x",
+      "line": 319,
+      "when": "before",
+      "buffer": "x[0,0]",
+      "thread": 0,
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": []
+    },
+    {
+      "id": "acc_x",
+      "line": 331,
+      "when": "before",
+      "mode": "access",
+      "buffer": "x",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [
+        {
+          "line": 324,
+          "coordinates": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "out_totals",
+      "line": 342,
+      "when": "after",
+      "buffer": "totals[row, seg]",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [],
+      "thread": 0
+    }
+  ]
+}

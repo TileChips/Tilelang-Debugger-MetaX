@@ -1,0 +1,114 @@
+{
+  "schema": 3,
+  "source": "/debugger_yuan/TileOPs-Metax/src/tileops/_kernels/gemm/bmm.py",
+  "points": [
+    {
+      "id": "in_a",
+      "line": 88,
+      "when": "before",
+      "buffer": "a[0,0,0]",
+      "thread": 0,
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": []
+    },
+    {
+      "id": "copy_cast_in",
+      "line": 125,
+      "when": "before",
+      "buffer": "c_local",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [],
+      "region": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "collective": {
+        "ready": true,
+        "uniform": true
+      }
+    },
+    {
+      "id": "copy_cast_out",
+      "line": 125,
+      "when": "after",
+      "buffer": "c_smem",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [],
+      "region": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "collective": {
+        "ready": true,
+        "uniform": true
+      }
+    },
+    {
+      "id": "acc_a",
+      "line": 112,
+      "when": "before",
+      "mode": "access",
+      "buffer": "a",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [
+        {
+          "line": 110,
+          "iteration": 1
+        }
+      ],
+      "thread": 0
+    },
+    {
+      "id": "out_c",
+      "line": 128,
+      "when": "after",
+      "buffer": "c[bz, m_start + i, n_start + j]",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [
+        {
+          "line": 126,
+          "coordinates": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "schema": 3,
+  "source": "/debugger_yuan/TileOPs-Metax/src/tileops/_kernels/elementwise/activations.py",
+  "points": [
+    {
+      "id": "in_x",
+      "line": 361,
+      "when": "before",
+      "buffer": "x[0]",
+      "thread": 0,
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": []
+    },
+    {
+      "id": "sens_exp",
+      "line": 371,
+      "when": "before",
+      "buffer": "scaled",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [
+        {
+          "line": 364,
+          "coordinates": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acc_x",
+      "line": 363,
+      "when": "before",
+      "mode": "access",
+      "buffer": "x",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [],
+      "thread": 0
+    },
+    {
+      "id": "cast_in",
+      "line": 366,
+      "when": "before",
+      "buffer": "val",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [
+        {
+          "line": 364,
+          "coordinates": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cast_out",
+      "line": 366,
+      "when": "after",
+      "buffer": "v32",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [
+        {
+          "line": 364,
+          "coordinates": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "out_y",
+      "line": 373,
+      "when": "after",
+      "buffer": "y",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [],
+      "region": [
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "collective": {
+        "ready": true,
+        "uniform": true
+      }
+    }
+  ]
+}

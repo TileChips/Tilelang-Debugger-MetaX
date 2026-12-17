@@ -1,0 +1,46 @@
+{
+  "schema": 3,
+  "source": "/debugger_yuan/TileOPs-Metax/src/tileops/_kernels/reduction/_split_softmax.py",
+  "points": [
+    {
+      "id": "in_x",
+      "line": 85,
+      "when": "before",
+      "buffer": "x[0,0]",
+      "thread": 0,
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": []
+    },
+    {
+      "id": "acc_seg_sum",
+      "line": 106,
+      "when": "before",
+      "mode": "access",
+      "buffer": "seg_sum",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [],
+      "thread": 0
+    },
+    {
+      "id": "out_seg_max",
+      "line": 105,
+      "when": "after",
+      "buffer": "seg_max[pid_m * num_segs + pid_s]",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [],
+      "thread": 0
+    }
+  ]
+}

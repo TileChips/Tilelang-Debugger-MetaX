@@ -1,0 +1,355 @@
+{
+  "op": "SoftmaxFwdOp",
+  "workload": "qwen3-8b-lm-head-b1",
+  "dtype_case": {
+    "T": "float32"
+  },
+  "row_index": 15,
+  "seed": 1234,
+  "tileops": "/debugger_yuan/TileOPs-Metax",
+  "entry": {
+    "ref_api": "quack.softmax",
+    "family": "reduction",
+    "status": "implemented",
+    "signature": {
+      "forall": {
+        "S": "Shape",
+        "T": "DType[float16 | bfloat16 | float32]"
+      },
+      "params": {
+        "dim": {
+          "type": "int | None",
+          "default": null
+        },
+        "dtype": {
+          "type": "float16 | bfloat16 | float32 | None",
+          "default": null,
+          "kw_only": true
+        }
+      },
+      "inputs": {
+        "x": {
+          "dtype": "T",
+          "shape": "[*S]"
+        }
+      },
+      "outputs": {
+        "output": {
+          "dtype": "coalesce_dtype(dtype, T)",
+          "shape": "[*S]"
+        }
+      },
+      "shape_rules": [
+        "valid_axes(dim, len(S))"
+      ]
+    },
+    "workloads": [
+      {
+        "S": [
+          32,
+          32,
+          4096
+        ],
+        "dim": -1,
+        "dtype_cases": [
+          {
+            "T": "float16"
+          },
+          {
+            "T": "bfloat16"
+          },
+          {
+            "T": "float32"
+          }
+        ],
+        "label": "attn-weights-4k"
+      },
+      {
+        "S": [
+          32,
+          32,
+          32768
+        ],
+        "dim": -1,
+        "dtype_cases": [
+          {
+            "T": "bfloat16"
+          }
+        ],
+        "label": "attn-weights-32k"
+      },
+      {
+        "S": [
+          4,
+          102400
+        ],
+        "dim": -1,
+        "dtype_cases": [
+          {
+            "T": "float16"
+          },
+          {
+            "T": "bfloat16"
+          },
+          {
+            "T": "float32"
+          }
+        ],
+        "label": "lm-head"
+      },
+      {
+        "S": [
+          4,
+          128256
+        ],
+        "dim": -1,
+        "dtype": "float32",
+        "dtype_cases": [
+          {
+            "T": "bfloat16"
+          }
+        ],
+        "label": "llama-8b-lm-head"
+      },
+      {
+        "S": [
+          32768,
+          256
+        ],
+        "dim": -1,
+        "dtype_cases": [
+          {
+            "T": "float16"
+          },
+          {
+            "T": "bfloat16"
+          },
+          {
+            "T": "float32"
+          }
+        ],
+        "label": "quack-throughput-256"
+      },
+      {
+        "S": [
+          32768,
+          512
+        ],
+        "dim": -1,
+        "dtype_cases": [
+          {
+            "T": "float16"
+          },
+          {
+            "T": "bfloat16"
+          },
+          {
+            "T": "float32"
+          }
+        ],
+        "label": "quack-throughput-512"
+      },
+      {
+        "S": [
+          32768,
+          1024
+        ],
+        "dim": -1,
+        "dtype_cases": [
+          {
+            "T": "float16"
+          },
+          {
+            "T": "bfloat16"
+          },
+          {
+            "T": "float32"
+          }
+        ],
+        "label": "quack-throughput-1024"
+      },
+      {
+        "S": [
+          32768,
+          2048
+        ],
+        "dim": -1,
+        "dtype_cases": [
+          {
+            "T": "float16"
+          },
+          {
+            "T": "bfloat16"
+          },
+          {
+            "T": "float32"
+          }
+        ],
+        "label": "quack-throughput-2048"
+      },
+      {
+        "S": [
+          32768,
+          4096
+        ],
+        "dim": -1,
+        "dtype_cases": [
+          {
+            "T": "float16"
+          },
+          {
+            "T": "bfloat16"
+          },
+          {
+            "T": "float32"
+          }
+        ],
+        "label": "quack-throughput-4096"
+      },
+      {
+        "S": [
+          32768,
+          8192
+        ],
+        "dim": -1,
+        "dtype_cases": [
+          {
+            "T": "float16"
+          },
+          {
+            "T": "bfloat16"
+          },
+          {
+            "T": "float32"
+          }
+        ],
+        "label": "quack-throughput-8192"
+      },
+      {
+        "S": [
+          32768,
+          16384
+        ],
+        "dim": -1,
+        "dtype_cases": [
+          {
+            "T": "float16"
+          },
+          {
+            "T": "bfloat16"
+          },
+          {
+            "T": "float32"
+          }
+        ],
+        "label": "quack-throughput-16384"
+      },
+      {
+        "S": [
+          32768,
+          32768
+        ],
+        "dim": -1,
+        "dtype_cases": [
+          {
+            "T": "float16"
+          },
+          {
+            "T": "bfloat16"
+          },
+          {
+            "T": "float32"
+          }
+        ],
+        "label": "quack-throughput-32768"
+      },
+      {
+        "S": [
+          32768,
+          65536
+        ],
+        "dim": -1,
+        "dtype_cases": [
+          {
+            "T": "float16"
+          },
+          {
+            "T": "bfloat16"
+          },
+          {
+            "T": "float32"
+          }
+        ],
+        "label": "quack-throughput-65536"
+      },
+      {
+        "S": [
+          16384,
+          131072
+        ],
+        "dim": -1,
+        "dtype_cases": [
+          {
+            "T": "float16"
+          },
+          {
+            "T": "bfloat16"
+          },
+          {
+            "T": "float32"
+          }
+        ],
+        "label": "quack-throughput-131072"
+      },
+      {
+        "S": [
+          8192,
+          262144
+        ],
+        "dim": -1,
+        "dtype_cases": [
+          {
+            "T": "float16"
+          },
+          {
+            "T": "bfloat16"
+          },
+          {
+            "T": "float32"
+          }
+        ],
+        "label": "quack-throughput-262144"
+      },
+      {
+        "S": [
+          1,
+          151936
+        ],
+        "dim": -1,
+        "dtype_cases": [
+          {
+            "T": "float32"
+          }
+        ],
+        "label": "qwen3-8b-lm-head-b1"
+      }
+    ],
+    "roofline": {
+      "flops": "5 * prod(S)"
+    }
+  },
+  "row": {
+    "S": [
+      1,
+      151936
+    ],
+    "dim": -1,
+    "dtype_cases": [
+      {
+        "T": "float32"
+      }
+    ],
+    "label": "qwen3-8b-lm-head-b1"
+  },
+  "row_override": null
+}

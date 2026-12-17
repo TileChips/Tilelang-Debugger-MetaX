@@ -1,0 +1,190 @@
+{
+  "op": "BMMFwdOp",
+  "workload": "square-128",
+  "dtype_case": {
+    "T": "float16"
+  },
+  "row_index": 0,
+  "seed": 1234,
+  "tileops": "/debugger_yuan/TileOPs-Metax",
+  "entry": {
+    "ref_api": "torch.bmm",
+    "family": "gemm",
+    "status": "implemented",
+    "signature": {
+      "forall": {
+        "B": "Dim",
+        "M": "Dim",
+        "N": "Dim",
+        "K": "Dim",
+        "T": "DType[float16 | bfloat16]"
+      },
+      "inputs": {
+        "a": {
+          "dtype": "T",
+          "shape": "[B, M, K]"
+        },
+        "b": {
+          "dtype": "T",
+          "shape": "[B, K, N]"
+        }
+      },
+      "outputs": {
+        "d": {
+          "dtype": "T",
+          "shape": "[B, M, N]"
+        }
+      }
+    },
+    "workloads": [
+      {
+        "B": 8,
+        "M": 128,
+        "N": 128,
+        "K": 128,
+        "dtype_cases": [
+          {
+            "T": "float16"
+          },
+          {
+            "T": "bfloat16"
+          }
+        ],
+        "label": "square-128"
+      },
+      {
+        "B": 8,
+        "M": 1024,
+        "N": 1024,
+        "K": 1024,
+        "dtype_cases": [
+          {
+            "T": "float16"
+          },
+          {
+            "T": "bfloat16"
+          }
+        ],
+        "label": "square-1k"
+      },
+      {
+        "B": 16,
+        "M": 512,
+        "N": 512,
+        "K": 512,
+        "dtype_cases": [
+          {
+            "T": "float16"
+          },
+          {
+            "T": "bfloat16"
+          }
+        ],
+        "label": "square-512"
+      },
+      {
+        "B": 32,
+        "M": 256,
+        "N": 256,
+        "K": 256,
+        "dtype_cases": [
+          {
+            "T": "float16"
+          },
+          {
+            "T": "bfloat16"
+          }
+        ],
+        "label": "square-256"
+      },
+      {
+        "B": 4,
+        "M": 4096,
+        "N": 4096,
+        "K": 4096,
+        "dtype_cases": [
+          {
+            "T": "bfloat16"
+          }
+        ],
+        "label": "square-4k"
+      },
+      {
+        "B": 8,
+        "M": 2048,
+        "N": 2048,
+        "K": 2048,
+        "dtype_cases": [
+          {
+            "T": "float16"
+          },
+          {
+            "T": "bfloat16"
+          }
+        ],
+        "label": "square-2k"
+      },
+      {
+        "B": 64,
+        "M": 128,
+        "N": 2048,
+        "K": 128,
+        "dtype_cases": [
+          {
+            "T": "float16"
+          },
+          {
+            "T": "bfloat16"
+          }
+        ],
+        "label": "mha-decode-qk"
+      },
+      {
+        "B": 64,
+        "M": 128,
+        "N": 128,
+        "K": 2048,
+        "dtype_cases": [
+          {
+            "T": "float16"
+          },
+          {
+            "T": "bfloat16"
+          }
+        ],
+        "label": "mha-decode-pv"
+      },
+      {
+        "B": 128,
+        "M": 512,
+        "N": 512,
+        "K": 2048,
+        "dtype_cases": [
+          {
+            "T": "bfloat16"
+          }
+        ],
+        "label": "moe-prefill"
+      }
+    ],
+    "roofline": {
+      "flops": "2 * B * M * N * K"
+    }
+  },
+  "row": {
+    "B": 8,
+    "M": 128,
+    "N": 128,
+    "K": 128,
+    "dtype_cases": [
+      {
+        "T": "float16"
+      },
+      {
+        "T": "bfloat16"
+      }
+    ],
+    "label": "square-128"
+  },
+  "row_override": null
+}

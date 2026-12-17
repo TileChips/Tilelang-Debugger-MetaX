@@ -1,0 +1,100 @@
+{
+  "schema": 3,
+  "source": "/debugger_yuan/TileOPs-Metax/src/tileops/_kernels/norm/batch_norm.py",
+  "points": [
+    {
+      "id": "in_x",
+      "line": 656,
+      "when": "before",
+      "buffer": "x[0,0,0]",
+      "thread": 0,
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": []
+    },
+    {
+      "id": "sens_div",
+      "line": 679,
+      "when": "before",
+      "buffer": "n",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [],
+      "thread": 0
+    },
+    {
+      "id": "cast_in",
+      "line": 674,
+      "when": "before",
+      "buffer": "held[l]",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [
+        {
+          "line": 672,
+          "iteration": 1
+        }
+      ],
+      "thread": 0
+    },
+    {
+      "id": "cast_out",
+      "line": 674,
+      "when": "after",
+      "buffer": "v",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [
+        {
+          "line": 672,
+          "iteration": 1
+        }
+      ],
+      "thread": 0
+    },
+    {
+      "id": "acc_running_mean",
+      "line": 664,
+      "when": "before",
+      "mode": "access",
+      "buffer": "running_mean",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [],
+      "thread": 0
+    },
+    {
+      "id": "out_y",
+      "line": 696,
+      "when": "after",
+      "buffer": "y[l // S, c, l % S]",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [
+        {
+          "line": 695,
+          "iteration": 1
+        }
+      ],
+      "thread": 0
+    }
+  ]
+}
