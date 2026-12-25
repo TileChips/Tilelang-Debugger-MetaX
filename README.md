@@ -39,3 +39,9 @@ PYTHONPATH=src python tests/fault_injection_suite.py --output /tmp/fault-out
 # 导出 Excel 明细表（加 --bugs-only 仅导出检出异常算子）
 python tests/export_tileops_excel.py --input /tmp/out --output /tmp/results.xlsx
 ```
+
+## 致谢
+
+感谢以下社区对本项目的支持：
+
+- [tile-ai 社区](https://github.com/tile-ai/) 提供指导和支持。
